@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scam Shield · Singapore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<style>
+  :root {
+    --paper: #f4efe6;
+    --paper-2: #ebe4d5;
+    --paper-3: #e1d7c2;
+    --ink: #1a1613;
+    --ink-2: #3d332a;
+    --ink-3: #6b5d4f;
+    --ink-4: #a0907d;
+    --rule: #2a211b;
+    --accent: #c0392b;
+    --accent-2: #8b1e14;
+    --safe: #3a6b3a;
+    --safe-bg: #dde6cf;
+    --warn: #a86a0e;
+    --warn-bg: #efdfbc;
+    --scam: #8b1e14;
+    --scam-bg: #ecd4cf;
+    --display: "Fraunces", "Times New Roman", serif;
+    --body: "Inter Tight", system-ui, sans-serif;
+    --mono: "JetBrains Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(192, 57, 43, 0.04), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(26, 22, 19, 0.05), transparent 50%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0.06 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    min-height: 100vh;
+  }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, textarea { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  /* Masthead */
+  .masthead {
+    border-bottom: 2px solid var(--rule);
+    padding: 14px 32px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .masthead-left { display: flex; align-items: baseline; gap: 14px; }
+  .mark {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--paper);
+    font-family: var(--display); font-weight: 700; font-size: 22px;
+    transform: translateY(4px);
+  }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .wordmark em { font-style: italic; font-weight: 400; color: var(--ink-2); }
+  .sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    border-left: 1px solid var(--ink-3);
+    padding-left: 14px;
+    margin-left: 6px;
+  }
+  .masthead-right {
+    display: flex;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .masthead-right span:not(:last-child)::after {
+    content: "·";
+    margin-left: 18px;
+    color: var(--ink-4);
+  }
+
+  /* Dateline */
+  .dateline {
+    padding: 8px 32px;
+    border-bottom: 1px solid var(--ink-3);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    display: flex;
+    justify-content: space-between;
+  }
+  .dateline .pulse::before {
+    content: "";
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s ease-in-out infinite;
+    vertical-align: 1px;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 32px; padding: 24px 20px 60px; }
+    .masthead { padding: 14px 20px 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .wordmark { font-size: 26px; }
+    .mark { width: 30px; height: 30px; font-size: 18px; }
+    .dateline { padding: 8px 20px; flex-direction: column; gap: 4px; }
+    .masthead-right { flex-wrap: wrap; }
+  }
+
+  /* Sections */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--ink-4);
+  }
+
+  /* Input card */
+  .scanner {
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    padding: 28px 28px 24px;
+    position: relative;
+  }
+  .scanner::before {
+    content: "";
+    position: absolute; inset: 4px;
+    border: 1px solid var(--ink-4);
+    pointer-events: none;
+  }
+  .headline {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .headline em { font-style: italic; color: var(--accent-2); font-weight: 400; }
+  .deck {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.45;
+    margin-bottom: 24px;
+    max-width: 540px;
+  }
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--ink-4);
+  }
+  .tab {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 8px 14px 10px;
+    color: var(--ink-3);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  textarea.message {
+    width: 100%;
+    min-height: 170px;
+    border: 1px solid var(--ink-4);
+    background: var(--paper);
+    padding: 16px 18px;
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+  textarea.message:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  textarea.message::placeholder { color: var(--ink-4); font-style: italic; }
+  .url-row {
+    display: flex;
+    gap: 10px;
+  }
+  input.url {
+    flex: 1;
+    border: 1px solid var(--ink-4);
+    background: var(--paper);
+    padding: 14px 18px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink);
+  }
+  input.url:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .dropzone {
+    border: 1.5px dashed var(--ink-3);
+    padding: 48px 24px;
+    text-align: center;
+    background: var(--paper);
+    transition: all 0.15s;
+  }
+  .dropzone:hover { border-color: var(--ink); background: var(--paper-3); }
+  .dropzone-hint {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .dropzone-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+  }
+  .controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .options {
+    display: flex;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .options label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .options input[type=checkbox] { accent-color: var(--accent); }
+  .scan-btn {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 28px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .scan-btn:hover:not(:disabled) {
+    background: var(--accent-2);
+    letter-spacing: 0.32em;
+  }
+  .scan-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .scan-btn .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.2s;
+  }
+  .scan-btn:hover:not(:disabled) .arrow { transform: translateX(4px); }
+
+  /* Loading */
+  .scanning {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--ink-4);
+    background: var(--paper);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .scanning .line { display: flex; justify-content: space-between; padding: 3px 0; opacity: 0; animation: fadein 0.3s forwards; }
+  .scanning .line .tick { color: var(--safe); font-weight: 700; }
+  .scanning .line.active .tick { color: var(--accent); }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* Result */
+  .result {
+    margin-top: 28px;
+    animation: reveal 0.5s ease-out;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .verdict-bar {
+    border: 1px solid var(--rule);
+    padding: 28px 28px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict-bar.SCAM { background: var(--scam-bg); border-color: var(--scam); }
+  .verdict-bar.SUSPICIOUS { background: var(--warn-bg); border-color: var(--warn); }
+  .verdict-bar.SAFE { background: var(--safe-bg); border-color: var(--safe); }
+  .verdict-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+  .verdict-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .verdict-word {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  .verdict-word.SCAM { color: var(--scam); }
+  .verdict-word.SUSPICIOUS { color: var(--warn); }
+  .verdict-word.SAFE { color: var(--safe); }
+  .score-box {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .score-num {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 54px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .score-denom { font-size: 22px; color: var(--ink-3); }
+  .score-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+
+  .score-bar {
+    height: 6px;
+    background: var(--paper);
+    border: 1px solid var(--ink-3);
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .score-fill {
+    position: absolute; top: 0; bottom: 0; left: 0;
+    background: var(--ink);
+    transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .verdict-bar.SCAM .score-fill { background: var(--scam); }
+  .verdict-bar.SUSPICIOUS .score-fill { background: var(--warn); }
+  .verdict-bar.SAFE .score-fill { background: var(--safe); }
+  .score-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+
+  /* Evidence */
+  .evidence {
+    margin-top: 28px;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .evidence-head {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--ink-4);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .evidence-title {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .evidence-title em { font-style: italic; color: var(--ink-3); font-weight: 400; }
+  .evidence-count {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .indicator {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--paper-3);
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px;
+    align-items: start;
+  }
+  .indicator:last-child { border-bottom: none; }
+  .ind-weight {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--accent-2);
+    letter-spacing: -0.02em;
+  }
+  .ind-weight.neg { color: var(--safe); }
+  .ind-body { }
+  .ind-code {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .ind-desc {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .ind-snippet {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--paper-3);
+    padding: 2px 7px;
+    display: inline-block;
+    margin-top: 6px;
+    border-left: 2px solid var(--accent);
+  }
+  .ind-src {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    text-align: right;
+    white-space: nowrap;
+    padding-top: 6px;
+  }
+
+  /* Explanation — editorial article style */
+  .article {
+    margin-top: 28px;
+    padding: 32px 28px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 6px solid var(--ink);
+  }
+  .article h3 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+  .article h3:first-child { margin-top: 0; }
+  .article .lede {
+    font-family: var(--display);
+    font-size: 21px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .article .lede::first-letter {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 64px;
+    float: left;
+    line-height: 0.9;
+    margin: 6px 10px 0 0;
+    color: var(--accent-2);
+  }
+  .article ul.points {
+    list-style: none;
+    margin-top: 6px;
+  }
+  .article ul.points li {
+    font-family: var(--display);
+    font-size: 16px;
+    line-height: 1.5;
+    padding: 10px 0 10px 28px;
+    border-bottom: 1px dotted var(--ink-4);
+    position: relative;
+  }
+  .article ul.points li:last-child { border-bottom: none; }
+  .article ul.points li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 18px;
+    width: 14px; height: 1px;
+    background: var(--accent);
+  }
+  .pullquote {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--ink);
+    background: var(--paper-2);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .actions {
+    margin-top: 8px;
+    display: grid;
+    gap: 0;
+  }
+  .action {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .action:last-child { border-bottom: none; }
+  .action-num {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--ink-4);
+    line-height: 1;
+  }
+  .action-text {
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .action-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    transition: all 0.15s;
+  }
+  .action-btn.primary { background: var(--ink); color: var(--paper); }
+  .action-btn:hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+  /* Right column */
+  aside { display: flex; flex-direction: column; gap: 28px; }
+  .sidecard {
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .sidecard-head {
+    padding: 12px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sidecard-body { padding: 6px 0; }
+  .feed-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--paper-3);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .feed-item:hover { background: var(--paper-3); }
+  .feed-item:last-child { border-bottom: none; }
+  .feed-title {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .feed-title em { font-style: italic; color: var(--ink-3); font-weight: 400; }
+  .feed-meta {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    grid-column: 1 / -1;
+  }
+  .feed-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    background: var(--paper);
+    border: 1px solid var(--ink-4);
+    color: var(--ink-2);
+    white-space: nowrap;
+    align-self: start;
+  }
+  .feed-tag.sev-high { background: var(--scam-bg); border-color: var(--scam); color: var(--scam); }
+  .feed-tag.sev-med { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+
+  /* History */
+  .history-item {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--paper-3);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .history-item:hover { background: var(--paper-3); }
+  .history-item:last-child { border-bottom: none; }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .dot.SCAM { background: var(--scam); }
+  .dot.SUSPICIOUS { background: var(--warn); }
+  .dot.SAFE { background: var(--safe); }
+  .history-text {
+    font-family: var(--display);
+    font-size: 14px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .history-time {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .stat {
+    padding: 18px;
+    border-right: 1px solid var(--paper-3);
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .stat:nth-child(even) { border-right: none; }
+  .stat:nth-last-child(-n+2) { border-bottom: none; }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .stat-num {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-num .unit {
+    font-size: 14px;
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+
+  /* Empty state */
+  .empty {
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .empty-mark {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 64px;
+    color: var(--ink-4);
+    line-height: 1;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+  .empty-text {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.4;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  /* Footer */
+  .foot {
+    border-top: 2px solid var(--rule);
+    padding: 24px 32px;
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ----------------------------- Mock detection ----------------------------- */
+/* A small client-side ruleset so you can demo the UI without a backend.
+   The scoring logic mirrors the design doc. */
+
+const RULES = [
+  { code: "OTP_REQUESTED", weight: 30, patterns: [/\botp\b/i, /one[- ]time (password|code|pin)/i, /verification code/i],
+    desc: "Message asks you to share a one-time password", source: "Rule engine" },
+  { code: "URGENCY", weight: 25, patterns: [/\b(urgent|immediately|act now|within \d+ (minute|hour)|last warning|final notice|before .* expire)/i, /account.*(suspend|lock|block|freeze)/i],
+    desc: "Uses time pressure to stop you thinking", source: "Rule engine + NLP" },
+  { code: "MONEY_REQUEST", weight: 25, patterns: [/\b(transfer|pay|send) (us|the)? ?(sgd|s\$|\$)\d/i, /\b(paynow|bank transfer|crypto|bitcoin|usdt)\b/i, /(wire|remit) (the|sgd)/i],
+    desc: "Requests a direct money transfer or crypto payment", source: "Rule engine" },
+  { code: "SUSPICIOUS_DOMAIN", weight: 20,
+    patterns: [/https?:\/\/[^\s]*(dbs|ocbc|uob|posb|singpass|gov[- ]?sg|iras|singpost|spf)[^\s\/]*?\.(?!(com\.sg|gov\.sg|sg|com)\b)[a-z]+/i,
+               /https?:\/\/[^\s]*-(secure|verify|login|alert|support|official)[^\s]*/i,
+               /https?:\/\/[^\s]*\.(xyz|top|cn|ru|tk|ml|ga|cf|click|zip|mov)\b/i,
+               /\b(bit\.ly|tinyurl|goo\.gl|t\.co|rb\.gy|shorturl)\b/i],
+    desc: "URL domain is unusual, shortened, or impersonates a known brand", source: "URL analyzer" },
+  { code: "IMPERSONATION", weight: 15, patterns: [/\b(DBS|POSB|OCBC|UOB|SingPass|IRAS|Gov\.sg|SPF|Singapore Police|SingPost|ICA|CPF)\b/i],
+    desc: "Impersonates a Singapore bank or government entity", source: "NLP NER", needsDomain: true },
+  { code: "LOOKALIKE_GOV", weight: 20, patterns: [/https?:\/\/[^\s]*(g0v|gov-sg|singpass[a-z-]+|sing-pass|s1ngpass)[^\s]*/i],
+    desc: "Uses a spoofed government-style domain", source: "URL analyzer" },
+  { code: "THREAT", weight: 10, patterns: [/\b(arrest|warrant|court|criminal|prosecut|deport|report you to)/i],
+    desc: "Uses threatening or alarming language", source: "NLP sentiment" },
+  { code: "CRED_REQUEST", weight: 20, patterns: [/\b(password|pin|nric|ic number|account number|cvv)\b/i],
+    desc: "Asks for sensitive credentials", source: "Rule engine" },
+  { code: "JOB_SCAM", weight: 15, patterns: [/(earn|make) (sgd|s\$|\$)?\d+.*(per (task|day|hour)|daily)/i, /easy online (work|job|task)/i, /whatsapp.*hr\b/i, /no experience.*high pay/i],
+    desc: "Matches Singapore job-scam patterns (Telegram/Carousell)", source: "SG knowledge base" },
+];
+
+const SG_ENTITIES = {
+  "DBS": { domains: ["dbs.com.sg", "posb.com.sg"], hotline: "1800-111-1111", type: "bank" },
+  "POSB": { domains: ["posb.com.sg", "dbs.com.sg"], hotline: "1800-111-1111", type: "bank" },
+  "OCBC": { domains: ["ocbc.com"], hotline: "1800-363-3333", type: "bank" },
+  "UOB": { domains: ["uob.com.sg"], hotline: "1800-222-2121", type: "bank" },
+  "SingPass": { domains: ["singpass.gov.sg"], hotline: "6335-3533", type: "gov" },
+  "IRAS": { domains: ["iras.gov.sg"], hotline: "1800-356-8300", type: "gov" },
+  "SingPost": { domains: ["singpost.com"], hotline: "1605", type: "courier" },
+  "SPF": { domains: ["police.gov.sg"], hotline: "1800-255-0000", type: "gov" },
+  "Gov.sg": { domains: ["gov.sg"], hotline: "999 / SPF ScamShield 1799", type: "gov" },
+};
+
+function extractUrls(text) {
+  const re = /https?:\/\/[^\s]+/gi;
+  return (text.match(re) || []).map(u => u.replace(/[.,;:!?)]+$/, ""));
+}
+
+function detectEntity(text) {
+  for (const [name, meta] of Object.entries(SG_ENTITIES)) {
+    if (new RegExp(`\\b${name}\\b`, "i").test(text)) return { name, ...meta };
+  }
+  return null;
+}
+
+function urlLooksOfficial(url, entity) {
+  if (!entity) return false;
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return entity.domains.some(d => host === d || host.endsWith("." + d));
+  } catch { return false; }
+}
+
+function runDetection(input) {
+  const text = (input.text || input.url || "").trim();
+  if (!text) return null;
+  const urls = extractUrls(text).concat(input.url ? [input.url] : []);
+  const entity = detectEntity(text);
+  const indicators = [];
+  let score = 0;
+
+  for (const rule of RULES) {
+    for (const pat of rule.patterns) {
+      const m = text.match(pat);
+      if (m) {
+        // IMPERSONATION only fires if domain doesn't match the entity's official domains
+        if (rule.code === "IMPERSONATION") {
+          if (urls.length === 0) continue; // no url to verify against, skip
+          const anyOfficial = urls.some(u => urlLooksOfficial(u, entity));
+          if (anyOfficial) continue;
+        }
+        indicators.push({
+          code: rule.code, weight: rule.weight, desc: rule.desc,
+          snippet: m[0].length > 60 ? m[0].slice(0, 57) + "…" : m[0],
+          source: rule.source,
+        });
+        score += rule.weight;
+        break;
+      }
+    }
+  }
+
+  // Allowlist bonus
+  if (entity && urls.length && urls.some(u => urlLooksOfficial(u, entity))) {
+    indicators.push({
+      code: "VERIFIED_DOMAIN", weight: -20,
+      desc: `URL resolves to an official ${entity.name} domain`,
+      snippet: entity.domains[0], source: "SG knowledge base",
+    });
+    score -= 20;
+  }
+
+  // Simulated ML classifier contribution (keyword density heuristic for demo)
+  const signals = indicators.filter(i => i.weight > 0).length;
+  if (signals >= 3) {
+    const mlBoost = Math.min(18, signals * 4);
+    indicators.push({
+      code: "ML_CLASSIFIER", weight: mlBoost,
+      desc: `Machine-learning classifier confidence: ${(0.6 + signals * 0.07).toFixed(2)}`,
+      source: "ML classifier",
+    });
+    score += mlBoost;
+  }
+
+  score = Math.max(0, Math.min(100, score));
+  let verdict = "SAFE";
+  if (score >= 71) verdict = "SCAM";
+  else if (score >= 31) verdict = "SUSPICIOUS";
+
+  const confidence = Math.min(0.99, 0.55 + (signals * 0.09));
+  return {
+    verdict, score, confidence: +confidence.toFixed(2),
+    indicators: indicators.sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight)),
+    entity, urls, input: text,
+    at: new Date(),
+  };
+}
+
+/* -------------------------- Explanation template -------------------------- */
+
+function buildExplanation(result) {
+  const { verdict, entity, indicators } = result;
+  const hasOTP = indicators.some(i => i.code === "OTP_REQUESTED");
+  const hasUrgent = indicators.some(i => i.code === "URGENCY");
+  const hasBadDomain = indicators.some(i => ["SUSPICIOUS_DOMAIN", "LOOKALIKE_GOV"].includes(i.code));
+  const hasImperson = indicators.some(i => i.code === "IMPERSONATION");
+  const hasMoney = indicators.some(i => i.code === "MONEY_REQUEST");
+  const hasJob = indicators.some(i => i.code === "JOB_SCAM");
+
+  if (verdict === "SAFE") {
+    return {
+      lede: "Nothing in this message matches the patterns our detectors are trained on. That doesn't guarantee it's legitimate — but none of the usual scam signals are present.",
+      why: [
+        "No requests for OTP, password, or credentials.",
+        "No urgent language pressuring you to act quickly.",
+        entity ? `Any links resolve to an official ${entity.name} domain.` : "No suspicious or lookalike domains were detected.",
+      ],
+      pull: "Still unsure? The safest move is always to contact the sender through a channel you already trust.",
+      actions: verdict === "SAFE" ? [
+        { text: "If you're still uncertain, verify the sender through an official channel.", btn: null },
+      ] : [],
+    };
+  }
+
+  const whyLines = [];
+  if (hasOTP) whyLines.push("It asks for your OTP or verification code. Real banks and government agencies never ask you to share these — not by SMS, not by call, not by email.");
+  if (hasUrgent) whyLines.push("It uses urgent language to short-circuit your judgment. Pressure to act \"immediately\" or within a few minutes is a classic scam tactic.");
+  if (hasBadDomain) whyLines.push("The link points to a domain that mimics a trusted Singapore brand or uses a suspicious top-level domain. Official SG entities use .gov.sg or known commercial domains.");
+  if (hasImperson && entity) whyLines.push(`It claims to be from ${entity.name}, but the link or sender does not match ${entity.name}'s official channels.`);
+  if (hasMoney) whyLines.push("It requests a direct transfer of money or cryptocurrency. Legitimate organisations don't collect payments this way over SMS or chat.");
+  if (hasJob) whyLines.push("It matches common Singapore job-scam patterns on Telegram and Carousell: vague \"tasks\", unusually high pay, and a WhatsApp HR contact.");
+  if (whyLines.length === 0) whyLines.push("Multiple lower-weight indicators triggered, and the machine-learning classifier flagged the phrasing as consistent with known scam templates.");
+
+  let whatTheyDo = "If this looks like a message from a real Singapore organisation, remember that banks and government agencies always contact you through verified channels — the bank's own app, secure email, or a known phone number. They never ask for OTPs, passwords, or immediate transfers over SMS or chat.";
+  if (entity) {
+    whatTheyDo = `${entity.name} contacts customers through ${entity.type === "bank" ? "their official app and registered email" : "their official website and verified channels"}. They will never ask for your OTP, password, or credentials by SMS or chat. Official hotline: ${entity.hotline}.`;
+  }
+
+  const actions = [
+    { text: "Do not click any links or reply.", btn: null },
+    { text: "Do not share any OTP, password, or credentials.", btn: null },
+    entity
+      ? { text: `If unsure, call ${entity.name} directly: ${entity.hotline}.`, btn: "Call" }
+      : { text: "If unsure, contact the organisation through a number you already trust.", btn: null },
+    { text: "Report this to ScamShield (SPF) to help protect others.", btn: "Report", primary: true },
+  ];
+
+  return {
+    lede: verdict === "SCAM"
+      ? "This message shows several hallmarks of a scam targeting Singapore users. Treat it as hostile."
+      : "This message has warning signs that are worth taking seriously — but the evidence is mixed. Do not act on it without verification.",
+    why: whyLines,
+    pull: verdict === "SCAM"
+      ? "The single most protective action you can take right now is: don't click anything, and don't reply. Scammers need your response to complete the fraud."
+      : "Suspicious doesn't always mean scam — but it means stop, verify, and don't engage until you're sure.",
+    whatTheyDo,
+    actions,
+  };
+}
+
+/* --------------------------------- Seed data ------------------------------ */
+
+const FEED_SEED = [
+  { title: "Fake IRAS tax refund", tag: "Gov.sg spoof", sev: "high", when: "12 min ago", region: "Jurong West" },
+  { title: "SingPost parcel customs fee", tag: "Parcel", sev: "high", when: "34 min ago", region: "Tampines" },
+  { title: "\"DBS security alert\" link", tag: "Bank phish", sev: "high", when: "1 h ago", region: "Serangoon" },
+  { title: "Carousell: S$80 per task", tag: "Job scam", sev: "med", when: "2 h ago", region: "Bedok" },
+  { title: "SingPass verification SMS", tag: "SingPass", sev: "high", when: "3 h ago", region: "Woodlands" },
+  { title: "WhatsApp OTP request", tag: "Takeover", sev: "med", when: "4 h ago", region: "Ang Mo Kio" },
+];
+
+const EXAMPLES = {
+  scam: "DBS: Your account has been suspended due to unusual activity. Verify immediately at http://dbs-secure-sg.com/verify. Provide your OTP to restore access within 30 minutes or your account will be permanently locked.",
+  suspicious: "Hi, your SingPost parcel is held at the warehouse. A small customs fee of S$3.20 is due. Pay here: http://singpost-delivery.top/fee. Once paid we will arrange redelivery today.",
+  safe: "Your DBS digibank transfer of S$250.00 to Jane Tan was successful on 16 Apr. Reference: TRN8829102. For enquiries, log in at dbs.com.sg or call 1800-111-1111.",
+};
+
+/* ------------------------------ UI components ----------------------------- */
+
+function Scanner({ onScan, scanning }) {
+  const [mode, setMode] = useState("text");
+  const [text, setText] = useState("");
+  const [url, setUrl] = useState("");
+  const [eli, setEli] = useState(false);
+
+  const disabled = scanning || (mode === "text" ? !text.trim() : mode === "url" ? !url.trim() : true);
+
+  const go = () => {
+    if (disabled) return;
+    if (mode === "text") onScan({ text, explainMode: eli ? "eli12" : "standard" });
+    if (mode === "url")  onScan({ url,  explainMode: eli ? "eli12" : "standard" });
+  };
+
+  const onKey = (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") go();
+  };
+
+  return (
+    <section className="scanner" onKeyDown={onKey}>
+      <h1 className="headline">Is it <em>real</em>, or is it a scam?</h1>
+      <p className="deck">Paste a message, drop a screenshot, or check a link. We'll tell you what we see — and explain why.</p>
+
+      <div className="tabs" role="tablist">
+        <button className={`tab ${mode === "text" ? "active" : ""}`} onClick={() => setMode("text")}>Message</button>
+        <button className={`tab ${mode === "url" ? "active" : ""}`}  onClick={() => setMode("url")}>URL</button>
+        <button className={`tab ${mode === "image" ? "active" : ""}`} onClick={() => setMode("image")}>Screenshot</button>
+      </div>
+
+      {mode === "text" && (
+        <textarea
+          className="message"
+          placeholder="Paste an SMS, WhatsApp, Telegram, or email message here…"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
+      )}
+      {mode === "url" && (
+        <div className="url-row">
+          <input className="url" placeholder="https://…" value={url} onChange={(e) => setUrl(e.target.value)} />
+        </div>
+      )}
+      {mode === "image" && (
+        <div className="dropzone">
+          <div className="dropzone-hint">Drop a screenshot, or tap to upload</div>
+          <div className="dropzone-sub">OCR + QR decoding · PNG · JPG · ≤ 5MB</div>
+        </div>
+      )}
+
+      <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button onClick={() => { setMode("text"); setText(EXAMPLES.scam); }} className="action-btn">Try a scam SMS</button>
+        <button onClick={() => { setMode("text"); setText(EXAMPLES.suspicious); }} className="action-btn">Try a parcel scam</button>
+        <button onClick={() => { setMode("text"); setText(EXAMPLES.safe); }} className="action-btn">Try a legit alert</button>
+      </div>
+
+      <div className="controls-row">
+        <div className="options">
+          <label><input type="checkbox" checked={eli} onChange={(e) => setEli(e.target.checked)} /> Explain like I'm 12</label>
+          <label><input type="checkbox" defaultChecked /> Save to history</label>
+        </div>
+        <button className="scan-btn" onClick={go} disabled={disabled}>
+          {scanning ? "Analysing…" : <>Scan now <span className="arrow">→</span></>}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function ScanningTrace({ steps }) {
+  return (
+    <div className="scanning">
+      {steps.map((s, i) => (
+        <div key={i} className={`line ${i === steps.length - 1 ? "active" : ""}`} style={{ animationDelay: `${i * 0.08}s` }}>
+          <span>{s}</span>
+          <span className="tick">{i === steps.length - 1 ? "…" : "✓"}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function VerdictBar({ result }) {
+  const { verdict, score, confidence } = result;
+  const [fill, setFill] = useState(0);
+  useEffect(() => {
+    const t = setTimeout(() => setFill(score), 80);
+    return () => clearTimeout(t);
+  }, [score]);
+  return (
+    <div className={`verdict-bar ${verdict}`}>
+      <div className="verdict-top">
+        <div>
+          <div className="verdict-label">Verdict</div>
+          <div className={`verdict-word ${verdict}`}>{verdict}</div>
+        </div>
+        <div className="score-box">
+          <div className="verdict-label">Risk score</div>
+          <div>
+            <span className="score-num">{score}</span>
+            <span className="score-denom"> / 100</span>
+          </div>
+          <div className="score-sub">Confidence {Math.round(confidence * 100)}%</div>
+        </div>
+      </div>
+      <div className="score-bar">
+        <div className="score-fill" style={{ width: `${fill}%` }} />
+      </div>
+      <div className="score-ticks">
+        <span>0 · Safe</span>
+        <span>31 · Suspicious</span>
+        <span>71 · Scam</span>
+        <span>100</span>
+      </div>
+    </div>
+  );
+}
+
+function Evidence({ indicators }) {
+  if (!indicators.length) return null;
+  return (
+    <div className="evidence">
+      <div className="evidence-head">
+        <div className="evidence-title">The <em>evidence</em></div>
+        <div className="evidence-count">{indicators.length} {indicators.length === 1 ? "indicator" : "indicators"}</div>
+      </div>
+      {indicators.map((ind, i) => (
+        <div className="indicator" key={i}>
+          <div className={`ind-weight ${ind.weight < 0 ? "neg" : ""}`}>{ind.weight > 0 ? "+" : ""}{ind.weight}</div>
+          <div className="ind-body">
+            <div className="ind-code">{ind.code.replace(/_/g, " ")}</div>
+            <div className="ind-desc">{ind.desc}</div>
+            {ind.snippet && <div className="ind-snippet">“{ind.snippet}”</div>}
+          </div>
+          <div className="ind-src">{ind.source}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Article({ result }) {
+  const exp = useMemo(() => buildExplanation(result), [result]);
+  return (
+    <div className="article">
+      <p className="lede">{exp.lede}</p>
+
+      <h3>Why we flagged it</h3>
+      <ul className="points">
+        {exp.why.map((w, i) => <li key={i}>{w}</li>)}
+      </ul>
+
+      {exp.pull && <div className="pullquote">“{exp.pull}”</div>}
+
+      {exp.whatTheyDo && (<>
+        <h3>What a legitimate sender would do</h3>
+        <p style={{ fontFamily: "var(--display)", fontSize: 16, lineHeight: 1.55, color: "var(--ink-2)" }}>{exp.whatTheyDo}</p>
+      </>)}
+
+      <h3>What to do now</h3>
+      <div className="actions">
+        {exp.actions.map((a, i) => (
+          <div key={i} className="action">
+            <div className="action-num">{String(i + 1).padStart(2, "0")}</div>
+            <div className="action-text">{a.text}</div>
+            {a.btn && <button className={`action-btn ${a.primary ? "primary" : ""}`}>{a.btn}</button>}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function EmptyResult() {
+  return (
+    <div className="empty">
+      <div className="empty-mark">&ldquo;&rdquo;</div>
+      <div className="empty-text">Scan a message to see the evidence and the reasoning. Nothing is saved to the cloud — this demo runs entirely in your browser.</div>
+    </div>
+  );
+}
+
+function Feed() {
+  return (
+    <div className="sidecard">
+      <div className="sidecard-head">
+        <span>Community feed</span>
+        <span style={{ color: "var(--paper-3)" }}>Live</span>
+      </div>
+      <div className="sidecard-body">
+        {FEED_SEED.map((f, i) => (
+          <div className="feed-item" key={i}>
+            <div className="feed-title"><em>“</em>{f.title}<em>”</em></div>
+            <div className={`feed-tag sev-${f.sev}`}>{f.tag}</div>
+            <div className="feed-meta">{f.region} · {f.when}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function History({ items, onSelect }) {
+  return (
+    <div className="sidecard">
+      <div className="sidecard-head">
+        <span>Your history</span>
+        <span style={{ color: "var(--paper-3)" }}>{items.length}</span>
+      </div>
+      <div className="sidecard-body">
+        {items.length === 0 ? (
+          <div style={{ padding: "24px 18px", fontFamily: "var(--display)", fontStyle: "italic", color: "var(--ink-3)", fontSize: 14 }}>
+            Your scans will appear here.
+          </div>
+        ) : items.map((h, i) => (
+          <div className="history-item" key={i} onClick={() => onSelect(h)}>
+            <div className={`dot ${h.verdict}`} />
+            <div className="history-text">{h.input.slice(0, 60)}{h.input.length > 60 ? "…" : ""}</div>
+            <div className="history-time">{timeAgo(h.at)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Stats({ items }) {
+  const total = items.length;
+  const scams = items.filter(i => i.verdict === "SCAM").length;
+  const susp = items.filter(i => i.verdict === "SUSPICIOUS").length;
+  const safe = items.filter(i => i.verdict === "SAFE").length;
+  return (
+    <div className="sidecard">
+      <div className="sidecard-head"><span>This session</span></div>
+      <div className="stats">
+        <div className="stat">
+          <div className="stat-label">Total scans</div>
+          <div className="stat-num">{total}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Scams caught</div>
+          <div className="stat-num" style={{ color: "var(--scam)" }}>{scams}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Suspicious</div>
+          <div className="stat-num" style={{ color: "var(--warn)" }}>{susp}</div>
+        </div>
+        <div className="stat">
+          <div className="stat-label">Safe</div>
+          <div className="stat-num" style={{ color: "var(--safe)" }}>{safe}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function timeAgo(d) {
+  const s = Math.floor((Date.now() - new Date(d).getTime()) / 1000);
+  if (s < 60) return "just now";
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)}d ago`;
+}
+
+/* --------------------------------- App ------------------------------------ */
+
+function App() {
+  const [result, setResult] = useState(null);
+  const [scanning, setScanning] = useState(false);
+  const [scanSteps, setScanSteps] = useState([]);
+  const [history, setHistory] = useState([]);
+  const resultRef = useRef(null);
+
+  const handleScan = async (input) => {
+    setResult(null);
+    setScanning(true);
+    const steps = [
+      "Sanitising input",
+      "Extracting entities and URLs",
+      "Matching rule engine (Singapore patterns)",
+      "Running ML classifier",
+      "Consulting knowledge base",
+      "Generating explanation",
+    ];
+    setScanSteps([]);
+    for (let i = 0; i < steps.length; i++) {
+      await new Promise(r => setTimeout(r, 140 + Math.random() * 120));
+      setScanSteps(steps.slice(0, i + 1));
+    }
+    const r = runDetection(input);
+    setScanning(false);
+    setResult(r);
+    if (r) setHistory(h => [r, ...h].slice(0, 20));
+    setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  };
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("en-SG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+
+  return (
+    <>
+      <header className="masthead">
+        <div className="masthead-left">
+          <div className="mark">S</div>
+          <div>
+            <div className="wordmark">Scam <em>Shield</em></div>
+          </div>
+          <div className="sub">Singapore Edition · v0.1</div>
+        </div>
+        <div className="masthead-right">
+          <span>Dashboard</span><span>Feed</span><span>Education</span><span>Report</span><span>Settings</span>
+        </div>
+      </header>
+
+      <div className="dateline">
+        <span>{dateStr} · Singapore</span>
+        <span className="pulse">Live · 2,847 scans today</span>
+      </div>
+
+      <main className="layout">
+        <div>
+          <Scanner onScan={handleScan} scanning={scanning} />
+          {scanning && <ScanningTrace steps={scanSteps} />}
+          <div ref={resultRef}>
+            {result ? (
+              <div className="result">
+                <VerdictBar result={result} />
+                <Evidence indicators={result.indicators} />
+                <Article result={result} />
+              </div>
+            ) : (!scanning && <section style={{ marginTop: 28, border: "1px solid var(--rule)", background: "var(--paper-2)" }}>
+                <EmptyResult />
+              </section>)}
+          </div>
+        </div>
+
+        <aside>
+          <Stats items={history} />
+          <Feed />
+          <History items={history} onSelect={setResult} />
+        </aside>
+      </main>
+
+      <footer className="foot">
+        <span>Scam Shield · A prototype · Singapore edition</span>
+        <span>Not affiliated with any bank or government agency</span>
+      </footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
